@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Player</title>
+    <style>
+        body { margin: 0; padding: 0; background: #000; }
+        .player-container { width: 100vw; height: 100vh; }
+        .video-header { background: rgba(0,0,0,0.8); padding: 15px; color: white; text-align: center; }
+        video { width: 100%; height: calc(100vh - 100px); }
+    </style>
+</head>
+<body>
+    <div class="player-container">
+        <div class="video-header">
+            <h3 id="videoTitle">Video Player</h3>
+        </div>
+        <video id="videoPlayer" controls autoplay>
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const videoUrl = urlParams.get('url');
+        const videoName = urlParams.get('name') || 'Video';
+        
+        document.getElementById('videoTitle').textContent = decodeURIComponent(videoName);
+        document.getElementById('videoPlayer').src = videoUrl;
+    </script>
+</body>
+</html>

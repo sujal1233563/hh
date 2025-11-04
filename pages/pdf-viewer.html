@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Viewer</title>
+    <style>
+        body { margin: 0; padding: 0; }
+        .viewer-container { width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+        .pdf-header { background: #34495e; color: white; padding: 15px; }
+        iframe { flex: 1; border: none; }
+    </style>
+</head>
+<body>
+    <div class="viewer-container">
+        <div class="pdf-header">
+            <h3 id="pdfTitle">PDF Viewer</h3>
+        </div>
+        <iframe id="pdfFrame" src=""></iframe>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const pdfUrl = urlParams.get('url');
+        const pdfName = urlParams.get('name') || 'Document';
+        
+        document.getElementById('pdfTitle').textContent = decodeURIComponent(pdfName);
+        
+        // Use SelectionWay PDF viewer
+        const viewerUrl = `https://www.selectionway.com/js/pdfjs/web/viewer.html?file=${encodeURIComponent(pdfUrl)}`;
+        document.getElementById('pdfFrame').src = viewerUrl;
+    </script>
+</body>
+</html>
